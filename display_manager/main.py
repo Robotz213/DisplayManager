@@ -107,7 +107,9 @@ class DisplayManager:
         path = WORKDIR.joinpath("tmp", "displays.json")
         if not path.exists():
             path.parent.mkdir(exist_ok=True)
-        path.write_text(json.dumps(displays))
+        path.write_text(
+            json.dumps(displays, ensure_ascii=False, indent=2)
+        )
 
     def start(self) -> None:
         """Inicie start."""
