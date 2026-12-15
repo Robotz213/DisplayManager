@@ -33,13 +33,8 @@ logger = getLogger(__name__)
 class DisplayManager:
     """Represente display manager."""
 
-    def __init__(self) -> None:
-        """Inicialize display manager.
-
-        Args:
-            managed (Managed): managed.
-
-        """
+    def __init__(self, starts: int = 20) -> None:
+        """Inicialize display manager."""
         self.session = uuid4().hex
         if not self.__check():
             d_ = env.get("DISPLAY", "5")
@@ -49,7 +44,7 @@ class DisplayManager:
             return
 
         displays = self.load_displays()
-        display = len(displays.keys()) + 20
+        display = len(displays.keys()) + starts
 
         displays[display] = self.session
         self.save_displays(displays)
